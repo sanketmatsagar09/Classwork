@@ -14,14 +14,10 @@ class User(BaseModel):
 @app.get("/users")
 def get_users():
     db = get_connection();
+    cursor = db.cursor(dictionary=True)
 
-    try:
-        cursor = db.cursor(dictionary=True)
+    cursor.execute("select id, name, email, role from users")
 
-        cursor.execute("select id, name, email, role from users")
+    user = cursor.fetchall()
 
-        user = cursor.fetchall()
-
-        return user
-    finally:
-        db.close()
+    return user
